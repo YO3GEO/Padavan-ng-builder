@@ -45,3 +45,14 @@ PY
 echo "===== VERIFICARE ====="
 grep -nE 'LABEL_COPYRIGHT_TEXT|Web_Title' "$FILE" || true
 echo "===== GATA ====="
+echo "===== CAUTARE NUME IN INTERFATA ====="
+
+grep -RIn \
+  --include='*.asp' \
+  --include='*.htm' \
+  --include='*.html' \
+  --include='*.js' \
+  'Padavan\|padavan\|ZVMODELVZ' \
+  padavan-ng/trunk/user/www 2>/dev/null | head -100
+
+echo "===== SFARSIT CAUTARE ====="
