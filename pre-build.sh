@@ -1,47 +1,47 @@
 
 #!/bin/bash
+set -e
 
-echo "===== VERIFICARE LED LAN RT-N11P ====="
+echo "===== PERSONALIZARE LUCA ====="
 
-grep -RIn \
-  --include='*.c' \
-  --include='*.h' \
-  --include='*.mk' \
-  'BOARD_GPIO_LED_LAN' padavan-ng/trunk | head -100 || true
+FILE="padavan-ng/trunk/user/www/Makefile"
 
-echo "===== VERIFICARE GPIO LED ====="
+if [ ! -f "$FILE" ]; then
+    echo "EROARE: Nu gasesc $FILE"
+    exit 1
+fi
 
-grep -RIn \
-  --include='*.c' \
-  --include='*.h' \
-  'gpio.*led\|led.*gpio' padavan-ng/trunk | head -100 || true
+python3 - "$FILE" <<'PY'
+import sys
+import re
+from pathlib import Path
 
-echo "===== SFARSIT VERIFICARE ====="
-echo "===== COD LED MT7620 ====="
+p = Path(sys.argv[1])
+s = p.read_text()
+original = s
 
-grep -RIn \
-  --include='*.c' \
-  --include='*.h' \
-  'cpu_gpio_set_pin\|ralink_gpio_write\|gpio_write\|GPIO_LED' \
-  padavan-ng/trunk/user \
-  padavan-ng/trunk/linux-3.4.x \
-  2>/dev/null | head -100
+# Numele afisat in interfata web
+s = s.replace(
+    "Web_Title=ZVMODELVZ Wireless Router",
+    "Web_Title=Luca"
+)
 
-echo "===== SFARSIT COD LED MT7620 ====="
-echo "===== LED_CONTROL ====="
-grep -R -n -E '#define LED_CONTROL|LED_CONTROL[[:space:]]*\(' \
-  padavan-ng/trunk/user/rc \
-  padavan-ng/trunk/linux-3.4.x/include 2>/dev/null | head -60
+# Copyright
+s, count = re.subn(
+    r"(?m)^(\s*LABEL_COPYRIGHT_TEXT\s*=\s*).*$",
+    r"\1'© 2026 Luca'",
+    s
+)
 
-echo "===== IMPLEMENTARE GPIO LED ====="
-sed -n '60,120p' padavan-ng/trunk/user/rc/gpio_pins.c
+if s == original:
+    print("EROARE: Nu am identificat modificarile asteptate.")
+    raise SystemExit(1)
 
-echo "===== DETECT LINK ====="
-sed -n '90,180p' padavan-ng/trunk/user/rc/detect_link.c
-echo "===== DEFINITIE LED_CONTROL IN TOT PROIECTUL ====="
-grep -RIn --include='*.h' --include='*.c' \
-  'LED_CONTROL' padavan-ng/trunk/user/shared \
-  padavan-ng/trunk/user/rc 2>/dev/null | head -100
+p.write_text(s)
+print("Personalizare Luca aplicata.")
+print("Copyright modificat:", count > 0)
+PY
 
-echo "===== CONFIG RT-N11P ====="
-cat padavan-ng/trunk/configs/boards/ASUS/RT-N11P/board.h
+echo "===== VERIFICARE ====="
+grep -nE 'LABEL_COPYRIGHT_TEXT|Web_Title' "$FILE" || true
+echo "===== GATA ====="
