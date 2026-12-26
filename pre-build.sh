@@ -28,3 +28,13 @@ grep -RIn \
   2>/dev/null | head -100
 
 echo "===== SFARSIT COD LED MT7620 ====="
+echo "===== LED_CONTROL ====="
+grep -R -n -E '#define LED_CONTROL|LED_CONTROL[[:space:]]*\(' \
+  padavan-ng/trunk/user/rc \
+  padavan-ng/trunk/linux-3.4.x/include 2>/dev/null | head -60
+
+echo "===== IMPLEMENTARE GPIO LED ====="
+sed -n '60,120p' padavan-ng/trunk/user/rc/gpio_pins.c
+
+echo "===== DETECT LINK ====="
+sed -n '90,180p' padavan-ng/trunk/user/rc/detect_link.c
