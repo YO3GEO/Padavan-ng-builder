@@ -1,25 +1,29 @@
 
-
 #!/bin/bash
 set -e
 
-python3 - <<'PY'
-from pathlib import Path
+WWW="padavan-ng/trunk/user/www"
 
-p = Path("padavan-ng/trunk/user/www/Makefile")
-s = p.read_text()
+echo "===== CAUTARE LOGO PADAVAN ====="
 
-old = "Web_Title=ZVMODELVZ Wireless Router"
-new = "Web_Title=Luca"
+find "$WWW" -type f \( \
+  -iname '*.png' -o \
+  -iname '*.jpg' -o \
+  -iname '*.jpeg' -o \
+  -iname '*.gif' -o \
+  -iname '*.svg' \
+\) | grep -Ei 'logo|padavan|header|brand|asus' || true
 
-count = s.count(old)
+echo "===== REFERINTE LOGO IN CSS SI HTML ====="
 
-if count != 1:
-    print(f"EROARE: Am găsit {count} apariții, trebuia exact una.")
-    raise SystemExit(1)
+grep -RInE \
+  --include='*.css' \
+  --include='*.html' \
+  --include='*.htm' \
+  --include='*.js' \
+  'PADAVAN|Padavan|padavan|logo' \
+  "$WWW/n56u_ribbon_fixed" 2>/dev/null | head -100 || true
 
-s = s.replace(old, new)
-p.write_text(s)
+echo "===== SFARSIT CAUTARE ====="
 
-print("OK: Titlul interfeței a fost schimbat în Luca.")
-PY
+exit 1
