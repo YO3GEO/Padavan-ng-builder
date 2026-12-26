@@ -1,28 +1,24 @@
+
 #!/bin/bash
+set -e
 
-echo "===== LED LAN DUPA COMPILARE ====="
+echo "===== VERIFICARE FIRMWARE LUCA ====="
 
-grep -nE 'BOARD_PID|BOARD_GPIO_LED_LAN|BOARD_GPIO_LED_WAN|BOARD_NUM_ETH_LEDS' \
-padavan-ng/trunk/user/shared/include/ralink_board.h
+WWW="padavan-ng/trunk/user/www/Makefile"
 
-echo "===== SFARSIT VERIFICARE ====="
-echo "===== CAUTARE CONTROL LED LAN ====="
+if [ ! -f "$WWW" ]; then
+    echo "EROARE: Makefile WWW lipseste!"
+    exit 1
+fi
 
-grep -RIn \
-  --include='*.c' \
-  --include='*.h' \
-  --include='*.cpp' \
-  'BOARD_GPIO_LED_LAN\|LED_CONTROL\|front_led_lan\|GPIO_LED_LAN' \
-  padavan-ng/trunk/user padavan-ng/trunk/linux-3.4.x/drivers/net/ethernet/raeth \
-  2>/dev/null | head -150
+echo "===== NUME SI COPYRIGHT ====="
+grep -nE 'Web_Title|LABEL_COPYRIGHT_TEXT' "$WWW"
 
-echo "===== CAUTARE GPIO 39 ====="
+echo "===== VERIFICARE LUCA ====="
+grep -q 'Web_Title=Luca' "$WWW" || {
+    echo "EROARE: Titlul Luca nu a fost aplicat!"
+    exit 1
+}
 
-grep -RIn \
-  --include='*.c' \
-  --include='*.h' \
-  'gpio.*39\|39.*gpio\|GPIO.*39' \
-  padavan-ng/trunk/user padavan-ng/trunk/linux-3.4.x/drivers \
-  2>/dev/null | head -100
+echo "===== PERSONALIZARE LUCA CONFIRMATA ====="
 
-echo "===== SFARSIT CAUTARE LED ====="
