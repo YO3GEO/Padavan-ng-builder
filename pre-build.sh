@@ -38,3 +38,10 @@ sed -n '60,120p' padavan-ng/trunk/user/rc/gpio_pins.c
 
 echo "===== DETECT LINK ====="
 sed -n '90,180p' padavan-ng/trunk/user/rc/detect_link.c
+echo "===== DEFINITIE LED_CONTROL IN TOT PROIECTUL ====="
+grep -RIn --include='*.h' --include='*.c' \
+  'LED_CONTROL' padavan-ng/trunk/user/shared \
+  padavan-ng/trunk/user/rc 2>/dev/null | head -100
+
+echo "===== CONFIG RT-N11P ====="
+cat padavan-ng/trunk/configs/boards/ASUS/RT-N11P/board.h
