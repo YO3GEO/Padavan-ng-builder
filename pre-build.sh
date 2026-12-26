@@ -1,29 +1,12 @@
-
 #!/bin/bash
-set -e
 
-WWW="padavan-ng/trunk/user/www"
+echo "===== CSS LOGO ====="
+nl -ba padavan-ng/trunk/user/www/n56u_ribbon_fixed/bootstrap/css/main.css | head -40
 
-echo "===== CAUTARE LOGO PADAVAN ====="
+echo "===== DIMENSIUNEA LOGO ====="
+file padavan-ng/trunk/user/www/n56u_ribbon_fixed/bootstrap/img/logo.png
 
-find "$WWW" -type f \( \
-  -iname '*.png' -o \
-  -iname '*.jpg' -o \
-  -iname '*.jpeg' -o \
-  -iname '*.gif' -o \
-  -iname '*.svg' \
-\) | grep -Ei 'logo|padavan|header|brand|asus' || true
-
-echo "===== REFERINTE LOGO IN CSS SI HTML ====="
-
-grep -RInE \
-  --include='*.css' \
-  --include='*.html' \
-  --include='*.htm' \
-  --include='*.js' \
-  'PADAVAN|Padavan|padavan|logo' \
-  "$WWW/n56u_ribbon_fixed" 2>/dev/null | head -100 || true
-
-echo "===== SFARSIT CAUTARE ====="
+echo "===== REFERINTE HTML LOGO ====="
+grep -RIn 'id="logo"' padavan-ng/trunk/user/www/n56u_ribbon_fixed 2>/dev/null | head -20
 
 exit 1
