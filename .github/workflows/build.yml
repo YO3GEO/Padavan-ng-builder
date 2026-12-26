@@ -60,8 +60,11 @@ jobs:
         [[ -n $FW_FILE_NAME ]] || { echo "Firmware file not found"; exit 1; }
         echo "FW_FILE_NAME=$FW_FILE_NAME" >> $GITHUB_ENV
 
-    - name: Run custom post-build script
-      run: '[[ -f post-build.sh ]] && . post-build.sh || :'
+   - name: Run custom post-build script
+  run: |
+    if [[ -f post-build.sh ]]; then
+      bash post-build.sh
+    fi
 
     - name: Prepare artifacts
       run: |
